@@ -35,6 +35,8 @@ export default defineConfig({
       slowMo: 0,
     },
 
+    headless: false,
+
   },
 
   

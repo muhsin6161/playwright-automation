@@ -35,11 +35,7 @@ test.describe('Payment Plan Page Tests', () => {
 
 
   test('Verify Clicking the active next button will change the stepper 2 color to green', async ({ page }) => {
-    await page.getByRole('button', { name: /5 Installments/ }).click();
-
-    const nextButton = page.getByRole('button', { name: 'Next', exact: true }).last();
-    await expect(nextButton).toBeEnabled();
-    await nextButton.click();
+    await CommonUI.completePaymentPlanStep(page, '5 Installments');
 
     const step2StepperCircle = page.locator('.step-circle').nth(1);
     const step3StepperCircle = page.locator('.step-circle').nth(2);

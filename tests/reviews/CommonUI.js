@@ -18,6 +18,7 @@ export class CommonUI {
     ) {
         await page.locator("//input[@formcontrolname='firstName']").fill(firstName);
         await page.locator("//input[@formcontrolname='lastName']").fill(lastName);
+
         await page.locator("//input[@formcontrolname='email']").fill(email);
         await page.locator("//input[@formcontrolname='phoneNumber']").fill(phoneNumber);
 
@@ -26,7 +27,9 @@ export class CommonUI {
         await page.locator("//button[@class='next-button']").click();
     }
 
-
-    // add a function that can complete payment plan step
+    static async completePaymentPlanStep(page, paymentPlan = 'Upfront') {
+        await page.getByRole('button', { name: new RegExp(paymentPlan, 'i') }).click();
+        await page.getByRole('button', { name: 'Next', exact: true }).last().click();
+    }
 
 }
